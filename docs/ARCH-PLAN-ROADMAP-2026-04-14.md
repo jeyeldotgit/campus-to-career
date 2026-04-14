@@ -51,6 +51,8 @@ Folder names can match [lld.md](lld.md); add `pipelines/skills/` or `pipelines/e
 
 ### Phase A — Foundations (short)
 
+**Documentation:** [phase-a-foundations.md](phase-a-foundations.md)
+
 **Purpose:** One runnable path from repo root: env vars, artifact directories, Celery/Redis optional for local dev.
 
 - **Module name:** `core-config-storage`
@@ -61,7 +63,7 @@ Folder names can match [lld.md](lld.md); add `pipelines/skills/` or `pipelines/e
 - **Interfaces:** `run_scraping_pipeline(config) -> dict` with `records_processed`, output paths, errors ([coding-rules.md](coding-rules.md) logging).
 - **Risks:** Path drift between Windows dev and deployment — mitigate with config objects and documented defaults.
 
-**Exit:** Env template documents `PLAYWRIGHT_*`, optional `GEMINI_API_KEY`, output directories.
+**Exit:** Env template documents `PLAYWRIGHT_*`, optional `GEMINI_API_KEY`, output directories. Implemented details: [phase-a-foundations.md](phase-a-foundations.md).
 
 ---
 
