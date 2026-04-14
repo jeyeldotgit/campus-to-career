@@ -7,3 +7,11 @@ __pycache__/
 .idea/
 
 .cursor/
+
+# Pipeline artifacts (directory placeholders stay tracked)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+exports/*
+!exports/.gitkeep

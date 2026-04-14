@@ -1,4 +1,5 @@
 import sys
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 # Repo root must be on sys.path so `from app...` resolves. Fixes running
@@ -10,10 +11,20 @@ if str(_root) not in sys.path:
 from fastapi import FastAPI
 
 from app.api.routes import admin, datasets, health, tasks
+from app.core.paths import ensure_data_directories
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    ensure_data_directories()
+    yield
+
+
 app = FastAPI(
     title="Campus2Career API",
     description="From Campus to Career — admin API and background processing.",
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 app.include_router(health.router)
